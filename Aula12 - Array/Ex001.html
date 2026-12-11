@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Arrays</title>
+    <style>
+      body {
+        background-color: rgba(194, 194, 102, 0.836);
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Vamos as compras...</h1>
+    <p>coloque um item no carrinho</p>
+    <input type="text" name="item" id="item" placeholder="Digite um item..." />
+    <button id="btnAdc">Adicionar</button>
+    <button id="btnLimpa">Limpar</button>
+    <ul id="lista"></ul>
+    <script>
+      let itens = [];
+      const produtos = document.querySelector('#lista');
+      const btnadicionar = document.querySelector('#btnAdc');
+      const btnlimpar = document.querySelector('#btnLimpa');
+      const lista = document.querySelector('#item');
+
+      btnadicionar.addEventListener('click', () => {
+        const produto = lista.value;
+          if (produto.trim() !== ""){
+            itens.push(produto);
+            lista.value = "";
+            console.log(itens);
+            produtos.innerHTML = "";
+            itens.forEach((produto) => {
+                const li = document.createElement('li');
+                li.textContent = produto;
+                produtos.appendChild(li);
+            });
+            }else {
+                window.alert("Digite alguma coisa!!");
+            }
+        btnlimpar.addEventListener('click', () => {
+            itens = [];
+            produtos.innerHTML = "";
+        });
+          
+
+
+
+      });
+    </script>
+  </body>
+</html>

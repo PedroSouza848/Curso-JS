@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Passeio com cachorro</title>
+    <style>
+        body{
+            background-color: lightskyblue;
+            font-family: sans-serif;
+        }
+        h1{
+            color: white;
+        }
+        p{
+            color: white;
+        }
+
+    </style>
+</head>
+<body>
+    <h1>Verificador de Passeio...</h1>
+    <p>Já passeou com o cachorro hoje?</p>
+    <button id="btn-sim">Já Sim! 😎</button>
+    <button id="btn-nao">Ainda Não 😕</button>
+    <p id="mensagem">   <!--Paragrafo vazio para colocar a mensagem do JS-->
+
+    </p>
+    <script>
+        const btnSim = document.querySelector('#btn-sim');  //Localizamos o Botão Sim
+        const btnNao = document.querySelector('#btn-nao');   //Localizamos o Botão Não
+        const resposta = document.querySelector('#mensagem'); //Localizamos o campo Mensagem
+
+        btnSim.addEventListener('click', () => {        //Adicionamos um evento para a resposta "SIM"
+            resposta.textContent = "Parabéns, seu cachorro está feliz! 🐶";  //Colocamos essa resposta dentro do paragrafo em branco se for "SIM"
+            document.body.style.backgroundColor = "seagreen";  //Mudamos o fundo do site 
+        });
+
+        btnNao.addEventListener('click', () => {        //Adicionamos um evento para a resposta "NAO"
+            resposta.textContent = "Vai passear então!!";  //Colocamos essa resposta dentro do paragrafo em branco se for "NAO"
+            document.body.style.backgroundColor = "lightcoral"; //Mudamos o fundo do site 
+        });
+
+    </script>
+</body>
+</html>

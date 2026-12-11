@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>cores de fundo</title>
+    <style>
+        body{
+            background-color: gray;
+            font-family: sans-serif;
+        }
+
+        button{
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Vamos alterar as cores de fundo</h1>
+    <p>Escolha uma cor ou uma mistura de cores para ser o fundo do site</p>
+    <button id="btnVerde" style="background-color: lightgreen;"> Verde </button>
+    <button id="btnRoxo" style="background-color: plum;"> Roxo </button>
+    <button id="btnVerxo" style="background-image: linear-gradient(to right, plum,  lightgreen);"> Verde com Roxo </button>
+    <button id="btnNormal" style="background-color: lightgray;"> Voltar a cor normal </button>
+    <p id="mensagem">
+
+    </p>
+
+    <script>
+        const btnVerde = document.querySelector('#btnVerde');
+        const btnRoxo = document.querySelector('#btnRoxo');
+        const btnVerxo = document.querySelector('#btnVerxo');
+        const btnNormal = document.querySelector('#btnNormal');
+        const texto = document.querySelector('#mensagem');
+
+        btnVerde.addEventListener('click',() => {
+            texto.textContent = "Você escolheu a cor Verde!";
+            document.body.style.backgroundImage = "none";
+            document.body.style.backgroundColor = "lightgreen";
+        });
+
+        btnRoxo.addEventListener('click', () => {
+            texto.textContent = "Você escolheu a cor Roxa!";
+            document.body.style.backgroundImage = "none";
+            document.body.style.backgroundColor = "plum";
+        });
+
+        btnVerxo.addEventListener('click', () => {
+            texto.textContent = "Você escolheu Verde com Roxo!";
+            document.body.style.backgroundImage = "linear-gradient(to right, purple,  green)";
+        });
+
+        btnNormal.addEventListener('click', () => {
+            texto.textContent = "Voltando a cor original...";
+            document.body.style.backgroundImage = "none";
+            document.body.style.backgroundColor = "gray";
+        });
+
+    </script>
+</body>
+</html>
